@@ -12,7 +12,7 @@ const skills = [
 const timeline = [
   { year: "2010", title: "Inception", description: "The idea for YAGA was born.", icon: Users },
   { year: "2015", title: "First Gathering", description: "Organized the first exclusive yacht gathering.", icon: Users },
-  { year: "2020", title: "Foundation Launch", description: "Launched YAGA Foundation to give back to the community.", icon: Users },
+  { year: "2020", title: "YAGA Association", description: "Asociația YAGA develops sailing and community education programs.", icon: Users },
   { year: "2023", title: "Global Reach", description: "Expanded programs to multiple countries.", icon: Users },
 ]
 
@@ -26,7 +26,7 @@ export function OurStory() {
             Our Story
           </p>
           <h2 className="font-serif text-2xl font-bold tracking-tight text-foreground sm:text-4xl lg:text-5xl text-balance">
-            From Passionate Sailors to Purpose-Driven Foundation
+            From Passionate Sailors to a Purpose-Driven Association
           </h2>
           <p className="mt-4 sm:mt-6 text-base sm:text-lg leading-7 sm:leading-8 text-muted-foreground text-pretty">
             What began as an exclusive gathering of sea enthusiasts has evolved into something truly 
@@ -39,7 +39,7 @@ export function OurStory() {
         <div className="mt-10 sm:mt-16 grid gap-6 sm:gap-8 lg:grid-cols-2 lg:gap-12 items-center">
           <div className="order-2 lg:order-1">
             <h3 className="font-serif text-xl font-bold text-foreground sm:text-3xl">
-              Why We Started the Foundation
+              Why Asociația YAGA Was Created
             </h3>
             <p className="mt-4 text-muted-foreground leading-relaxed">
               After years of organizing yacht gatherings, retreats, and sailing experiences for passionate 
@@ -52,9 +52,7 @@ export function OurStory() {
               what if we could bring this same transformative power to those who need it most?
             </p>
             <p className="mt-4 text-muted-foreground leading-relaxed">
-              That question became YAGA Foundation — our commitment to giving back to the community by 
-              creating meaningful experiences for people who need a psychological reset, guidance, and 
-              the life skills that only the sea can teach.
+              That question shaped Asociația YAGA — our commitment to making meaningful sailing and learning experiences more accessible to the community.
             </p>
           </div>
           <div className="order-1 lg:order-2 rounded-2xl bg-card border border-border p-5 sm:p-8">

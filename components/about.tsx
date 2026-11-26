@@ -39,9 +39,7 @@ export function About() {
             Motivating Young People Through Sailing
           </h2>
           <p className="mt-4 sm:mt-6 text-base sm:text-lg leading-7 sm:leading-8 text-muted-foreground text-pretty">
-            YAGA Foundation is a non-profit organization that uses sailing and experiential 
-            learning to develop young people and adults through leadership, resilience, 
-            communication, and emotional wellbeing programs.
+            Asociația YAGA represents the International Sailing Schools Association (ISSA) in Romania, offering sailing education and internationally recognized certification pathways.
           </p>
         </div>
 

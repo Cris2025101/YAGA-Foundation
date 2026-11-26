@@ -69,9 +69,7 @@ export function Partners() {
                 Available Certifications
               </h3>
               <p className="mt-4 text-muted-foreground leading-relaxed">
-                YAGA Foundation offers ISSA-accredited courses through our certified instructors, 
-                in partnership with a licensed ISSA training center. Official certificates and licenses 
-                are issued according to international standards.
+                Asociația YAGA represents ISSA in Romania and offers ISSA-accredited courses through certified instructors. Certificates and licenses follow the association’s international standards.
               </p>
               <p className="mt-4 text-sm text-muted-foreground">
                 Led by Cristian Negoiu, ISSA certified instructor and professional skipper.

@@ -2,99 +2,65 @@
 
 import { useState } from "react"
 import Link from "next/link"
-import { Button } from "@/components/ui/button"
-import { Menu, X } from "lucide-react"
+import { ArrowUpRight, Menu, X } from "lucide-react"
 
 const navigation = [
-  { name: "About Us", href: "#about" },
-  { name: "Our Story", href: "#story" },
-  { name: "Programs", href: "#programs" },
-  { name: "Impact", href: "#impact" },
-  { name: "Partners", href: "#partners" },
-  { name: "Contact", href: "#contact" },
+  { name: "Găsește-ți cursul", href: "#gaseste-cursul" },
+  { name: "Cursuri", href: "#cursuri" },
+  { name: "Zone de practică", href: "#zone" },
+  { name: "Despre ISSA", href: "#issa" },
 ]
 
 export function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-md border-b border-border">
-      <nav className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4 lg:px-8">
-        <div className="flex lg:flex-1">
-          <Link href="/" className="-m-1.5 p-1.5">
-            <span className="font-serif text-xl font-bold text-foreground">YAGA Foundation</span>
-          </Link>
-        </div>
-        <div className="flex lg:hidden">
-          <button
-            type="button"
-            className="-m-2.5 inline-flex items-center justify-center rounded-md p-2.5 text-foreground"
-            onClick={() => setMobileMenuOpen(true)}
-          >
-            <span className="sr-only">Open main menu</span>
-            <Menu className="h-6 w-6" aria-hidden="true" />
-          </button>
-        </div>
-        <div className="hidden lg:flex lg:gap-x-8">
+    <header className="site-header">
+      <nav aria-label="Navigare principală" className="site-nav">
+        <Link href="/" className="brand-lockup" aria-label="Asociația YAGA — pagina principală">
+          <span className="brand-mark">yaga</span>
+          <span className="brand-caption">TRAINING CENTER <span aria-hidden="true">·</span> ISSA</span>
+        </Link>
+
+        <div className="desktop-nav">
           {navigation.map((item) => (
-            <Link
-              key={item.name}
-              href={item.href}
-              className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
-            >
+            <Link key={item.href} href={item.href}>
               {item.name}
             </Link>
           ))}
         </div>
-        <div className="hidden lg:flex lg:flex-1 lg:justify-end">
-          <Button asChild>
-            <Link href="#contact">Get Involved</Link>
-          </Button>
+
+        <div className="nav-actions">
+          <a className="language-toggle" href="#contact" aria-label="Limba română selectată">
+            <span>RO</span><span aria-hidden="true">EN</span>
+          </a>
+          <Link className="button button-yellow nav-book" href="#contact">
+            Rezervă <ArrowUpRight aria-hidden="true" />
+          </Link>
         </div>
+
+        <button
+          type="button"
+          className="mobile-menu-toggle"
+          aria-expanded={mobileMenuOpen}
+          aria-controls="mobile-navigation"
+          aria-label={mobileMenuOpen ? "Închide meniul" : "Deschide meniul"}
+          onClick={() => setMobileMenuOpen((open) => !open)}
+        >
+          {mobileMenuOpen ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
+        </button>
       </nav>
 
-      {/* Mobile menu */}
       {mobileMenuOpen && (
-        <div className="lg:hidden fixed inset-0 z-50">
-          <div className="fixed inset-0 bg-foreground/20 backdrop-blur-sm" onClick={() => setMobileMenuOpen(false)} />
-          <div className="fixed inset-y-0 right-0 z-50 w-full overflow-y-auto bg-background px-6 py-6 sm:max-w-sm sm:ring-1 sm:ring-border">
-            <div className="flex items-center justify-between">
-              <Link href="/" className="-m-1.5 p-1.5">
-                <span className="font-serif text-xl font-bold text-foreground">YAGA Foundation</span>
-              </Link>
-              <button
-                type="button"
-                className="-m-2.5 rounded-md p-2.5 text-foreground"
-                onClick={() => setMobileMenuOpen(false)}
-              >
-                <span className="sr-only">Close menu</span>
-                <X className="h-6 w-6" aria-hidden="true" />
-              </button>
-            </div>
-            <div className="mt-6 flow-root">
-              <div className="-my-6 divide-y divide-border">
-                <div className="space-y-2 py-6">
-                  {navigation.map((item) => (
-                    <Link
-                      key={item.name}
-                      href={item.href}
-                      className="-mx-3 block rounded-lg px-3 py-2 text-base font-medium text-foreground hover:bg-muted"
-                      onClick={() => setMobileMenuOpen(false)}
-                    >
-                      {item.name}
-                    </Link>
-                  ))}
-                </div>
-                <div className="py-6">
-                  <Button asChild className="w-full">
-                    <Link href="#contact" onClick={() => setMobileMenuOpen(false)}>
-                      Get Involved
-                    </Link>
-                  </Button>
-                </div>
-              </div>
-            </div>
-          </div>
+        <div id="mobile-navigation" className="mobile-nav-panel">
+          {navigation.map((item) => (
+            <Link key={item.href} href={item.href} onClick={() => setMobileMenuOpen(false)}>
+              {item.name}
+            </Link>
+          ))}
+          <Link className="button button-yellow" href="#contact" onClick={() => setMobileMenuOpen(false)}>
+            Rezervă un curs <ArrowUpRight aria-hidden="true" />
+          </Link>
         </div>
       )}
     </header>

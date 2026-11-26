@@ -1,142 +1,96 @@
 import Image from "next/image"
 import Link from "next/link"
-import { Button } from "@/components/ui/button"
-import { ArrowRight, Users, Briefcase, GraduationCap, Heart } from "lucide-react"
+import { ArrowRight, Anchor, Radio, Sailboat } from "lucide-react"
 
-const programs = [
+const courses = [
   {
-    id: "youth",
-    icon: Users,
-    title: "Youth Leadership",
-    subtitle: "Program for young people ages 14-24",
-    description:
-      "7-day educational expeditions that transform young people into leaders. We develop autonomy, confidence, teamwork, and communication skills through hands-on sailing.",
-    features: [
-      "Practical and theoretical sailing",
-      "Route planning and navigation",
-      "Personal development and leadership",
-      "ISSA certification included",
-    ],
-    image: "/images/youth-sailing.jpg",
-    cta: "Learn More",
+    label: "CURS PRACTIC · 2 ZILE",
+    title: "Quickies",
+    description: "Exersează manevrele de bază și acostarea, într-un format practic, concentrat.",
+    tags: ["MONOHULL", "CATAMARAN"],
   },
   {
-    id: "corporate",
-    icon: Briefcase,
-    title: "Corporate Retreats",
-    subtitle: "Programs for teams and leaders",
-    description:
-      "Transformative retreats for corporate teams combining wellness, leadership, and social impact. Aligned with ESRS standards for ESG reporting.",
-    features: [
-      "Authentic team building",
-      "Leadership under pressure",
-      "Mindfulness and recovery",
-      "ESG/ESRS Reporting Ready",
-    ],
-    image: "/images/corporate-retreat.jpg",
-    cta: "Request a Quote",
+    label: "ISSA · SAIL · 01",
+    title: "Yacht Crew",
+    description: "Primii pași pe mare: înveți să lucrezi în echipaj și să te simți în largul tău la bord.",
+    tags: ["ÎNCEPĂTORI", "ECHIPAJ"],
   },
   {
-    id: "certification",
-    icon: GraduationCap,
-    title: "ISSA Certifications",
-    subtitle: "International qualifications",
-    description:
-      "ISSA-accredited courses for all levels: Competent Crew, Inshore Sailing Skipper, and VHF/SRC. Internationally recognized certifications.",
-    features: [
-      "Competent Crew",
-      "Inshore Sailing License",
-      "VHF Maritime Radio",
-      "ISSA Certified Instructors",
-    ],
-    image: "/images/issa-training.jpg",
-    cta: "View Courses",
+    label: "CURS VHF/SRC · BUCUREȘTI",
+    title: "VHF · SRC",
+    description: "Comunică în siguranță pe mare și învață procedurile radio maritime esențiale.",
+    tags: ["RADIO MARITIM", "CERTIFICARE"],
   },
   {
-    id: "social",
-    icon: Heart,
-    title: "Social Impact",
-    subtitle: "Programs for vulnerable communities",
-    description:
-      "Free programs for young people from disadvantaged backgrounds, with behavioral difficulties, or special educational needs. Every wave lifts someone up.",
-    features: [
-      "Youth from disadvantaged areas",
-      "People facing financial hardship",
-      "Special educational needs",
-      "Recovery and therapy programs",
-    ],
-    image: "/images/social-impact.jpg",
-    cta: "Support the Cause",
+    label: "EXTENSIE DE LICENȚĂ · 7 ZILE",
+    title: "Catamaran Skipper",
+    description: "Adaugă manevrele specifice catamaranului la experiența și licența ta Inshore.",
+    tags: ["GRECIA", "CATAMARAN"],
+  },
+  {
+    label: "EXTENSIE DE LICENȚĂ · 7 ZILE",
+    title: "Monohull Refresh",
+    description: "Reîmprospătează manevrele pe monohull înainte de următoarea ieșire pe mare.",
+    tags: ["MONOHULL", "PRACTICĂ"],
+  },
+  {
+    label: "ISSA · SAIL · 03",
+    title: "Offshore Skipper",
+    description: "Pregătire pentru navigație offshore, cu planificare de rută și experiență extinsă pe mare.",
+    tags: ["OFFSHORE", "AVANSAT"],
   },
 ]
 
 export function Programs() {
   return (
-    <section id="programs" className="py-16 sm:py-24 bg-muted/50">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="mx-auto max-w-2xl text-center">
-          <p className="text-xs sm:text-sm font-medium uppercase tracking-widest text-accent mb-2 sm:mb-3">
-            Our Programs
-          </p>
-          <h2 className="font-serif text-2xl font-bold tracking-tight text-foreground sm:text-4xl lg:text-5xl text-balance">
-            Experiences That Transform
-          </h2>
-          <p className="mt-4 sm:mt-6 text-base sm:text-lg leading-7 sm:leading-8 text-muted-foreground text-pretty">
-            From youth programs to corporate retreats, every YAGA experience is designed 
-            to generate authentic transformation and lasting impact.
-          </p>
+    <section id="cursuri" className="section-wrap courses-section" aria-labelledby="courses-title">
+      <div className="section-heading">
+        <div>
+          <p className="eyebrow yellow-text">Traseul ISSA</p>
+          <h2 id="courses-title">De la echipaj<br className="desktop-break" /> la căpitan.</h2>
         </div>
-
-        <div className="mt-10 sm:mt-16 space-y-10 sm:space-y-16">
-          {programs.map((program, index) => (
-            <div
-              key={program.id}
-              className={`flex flex-col gap-6 sm:gap-8 lg:gap-16 ${
-                index % 2 === 1 ? "lg:flex-row-reverse" : "lg:flex-row"
-              } items-center`}
-            >
-              <div className="w-full lg:w-1/2">
-                <div className="relative aspect-[4/3] overflow-hidden rounded-xl sm:rounded-2xl">
-                  <Image
-                    src={program.image || "/placeholder.svg"}
-                    alt={program.title}
-                    fill
-                    className="object-cover transition-transform duration-500 hover:scale-105"
-                  />
-                </div>
-              </div>
-              <div className="w-full lg:w-1/2">
-                <div className="flex items-center gap-2 sm:gap-3 mb-3 sm:mb-4">
-                  <div className="flex h-8 w-8 sm:h-10 sm:w-10 items-center justify-center rounded-lg bg-primary/10">
-                    <program.icon className="h-4 w-4 sm:h-5 sm:w-5 text-primary" />
-                  </div>
-                  <span className="text-xs sm:text-sm font-medium text-accent">{program.subtitle}</span>
-                </div>
-                <h3 className="font-serif text-xl font-bold text-foreground sm:text-3xl">
-                  {program.title}
-                </h3>
-                <p className="mt-3 sm:mt-4 text-sm sm:text-base text-muted-foreground leading-relaxed">{program.description}</p>
-                <ul className="mt-4 sm:mt-6 space-y-2 sm:space-y-3">
-                  {program.features.map((feature) => (
-                    <li key={feature} className="flex items-center gap-2 sm:gap-3 text-sm sm:text-base text-foreground">
-                      <div className="h-1.5 w-1.5 rounded-full bg-primary flex-shrink-0" />
-                      {feature}
-                    </li>
-                  ))}
-                </ul>
-                <div className="mt-6 sm:mt-8">
-                  <Button asChild>
-                    <Link href="#contact">
-                      {program.cta}
-                      <ArrowRight className="ml-2 h-4 w-4" />
-                    </Link>
-                  </Button>
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
+        <p className="section-description">Fiecare nivel deschide următorul. Începe de unde ești și navighează mai departe, pas cu pas.</p>
       </div>
+
+      <div className="course-grid">
+        <article className="course-card course-card-featured">
+          <div className="featured-image">
+            <Image
+              src="/images/youth-sailing.jpg"
+              alt="Echipaj exersând navigația pe o barcă cu vele"
+              fill
+              sizes="(max-width: 760px) 100vw, 48vw"
+              className="object-cover"
+            />
+            <span className="course-badge"><Sailboat aria-hidden="true" /> CURS PRINCIPAL</span>
+          </div>
+          <div className="featured-content">
+            <p className="course-kicker">ISSA · SAIL · 02</p>
+            <h3>Inshore<br />Skipper</h3>
+            <p className="course-description">Condu un yacht cu vele de până la 24 m, ziua și noaptea, până la 20 de mile de țărm, în condiții meteo moderate.</p>
+            <div className="course-specs" aria-label="Detalii curs Inshore Skipper">
+              <div><strong>24 m</strong><span>Lungime maximă</span></div>
+              <div><strong>20 NM</strong><span>Distanță de țărm</span></div>
+              <div><strong>24 h</strong><span>Zi și noapte</span></div>
+              <div><strong>16+</strong><span>Vârsta minimă</span></div>
+            </div>
+            <Link className="button button-yellow" href="#contact">Cere detalii <ArrowRight aria-hidden="true" /></Link>
+          </div>
+        </article>
+
+        {courses.map((course) => (
+          <article className="course-card" key={course.title}>
+            <p className="course-kicker yellow-text">{course.label}</p>
+            <h3>{course.title}</h3>
+            <p className="course-description">{course.description}</p>
+            <div className="course-tags">
+              {course.tags.map((tag) => <span key={tag}>{tag}</span>)}
+            </div>
+            <Link className="text-link" href="#contact">Află mai multe <ArrowRight aria-hidden="true" /></Link>
+          </article>
+        ))}
+      </div>
+      <p className="catalog-note"><Anchor aria-hidden="true" /> Toate cursurile sunt susținute de instructori certificați și urmează standardele ISSA.</p>
     </section>
   )
 }
