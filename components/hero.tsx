@@ -25,7 +25,7 @@ export function Hero() {
 
         <figure className="hero-visual">
           <div className="hero-image-wrap">
-            <Image src="/asociatiayaga/images/yaga-new-hero.jpg" alt={copy.hero.imageAlt} fill priority sizes="(max-width: 760px) 100vw, 42vw" className="object-cover" />
+            <Image src="/images/yaga-new-hero.jpg" alt={copy.hero.imageAlt} fill priority sizes="(max-width: 760px) 100vw, 42vw" className="object-cover" />
           </div>
           <figcaption><span className="eyebrow">{copy.hero.imageCaption}</span><span className="hero-location">LIFE HARBOUR · {copy.hero.location.split("·").at(-1)?.trim()}</span></figcaption>
         </figure>

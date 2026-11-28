@@ -13,7 +13,7 @@ export function OurStory() {
     <section className="section-wrap story-section" aria-labelledby="story-title">
       <div className="story-photo-wrap">
         <div className="story-photo">
-          <Image src="/asociatiayaga/images/yaga-story-community.webp" alt={copy.story.imageAlt} fill sizes="(max-width: 760px) 140px, 300px" className="object-cover" />
+          <Image src="/images/yaga-story-community.webp" alt={copy.story.imageAlt} fill sizes="(max-width: 760px) 140px, 300px" className="object-cover" />
           <span className="story-photo-credit">© RAZVAN FOTOGRAV</span>
         </div>
       </div>

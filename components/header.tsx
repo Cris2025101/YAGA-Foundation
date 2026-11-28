@@ -25,7 +25,7 @@ export function Header() {
     <header className="site-header">
       <nav aria-label={language === "ro" ? "Navigare principală" : "Main navigation"} className="site-nav">
         <Link href="#top" className="brand-lockup" aria-label={copy.brand.home} onClick={closeMenu}>
-          <Image src="/asociatiayaga/images/yaga-new-logo.png" alt="YAGA" width={92} height={38} priority />
+          <Image src="/images/yaga-new-logo.png" alt="YAGA" width={92} height={38} priority />
           <span>{copy.brand.descriptor}</span>
         </Link>
 
