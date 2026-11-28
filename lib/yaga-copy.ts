@@ -63,7 +63,7 @@ export const siteCopy = {
     why: {
       eyebrow: "De ce navigație",
       title: "Pe mare, toți suntem egali.",
-      imageAlt: "Iahturi în portul Life Harbour, România, noaptea",
+      imageAlt: "Flotila de veliere YAGA navigând împreună pe mare, cu steagurile galbene ale asociației",
       reasons: [
         { title: "Natura elimină distragerile", text: "Fără ecrane și zgomot, rămâi cu oamenii și cu ce contează." },
         { title: "Provocările reale arată liderii", text: "Vântul și marea nu negociază. Deciziile se iau pe loc." },
@@ -76,6 +76,7 @@ export const siteCopy = {
     story: {
       eyebrow: "Povestea noastră",
       title: "De la Yacht Gatherings la impact.",
+      imageAlt: "Participant YAGA manevrând o parâmă la bord, cu tricoul asociației vizibil",
       first: "Asociația YAGA s-a născut din comunitatea Yacht Gatherings, care organizează din 2019 flotile și ieșiri pe mare pentru pasionații de navigație. An de an am văzut cum o săptămână pe mare schimbă oameni.",
       second: "Am decis ca efectul ăsta să ajungă la cei care au cea mai mare nevoie de el. Așa a apărut asociația: navigația ca drum spre conexiune, descoperire și implicare.",
       quote: "Nu vrem să oferim o evadare. Vrem să creăm puncte de cotitură.",
@@ -196,7 +197,7 @@ export const siteCopy = {
     why: {
       eyebrow: "Why sailing",
       title: "At sea, we are all equal.",
-      imageAlt: "Yachts in Life Harbour marina, Romania, at night",
+      imageAlt: "YAGA sailing yachts travelling together at sea with the association's yellow flags",
       reasons: [
         { title: "Nature removes distractions", text: "Without screens and noise, you can focus on people and what matters." },
         { title: "Real challenges reveal leaders", text: "The wind and sea do not negotiate. Decisions happen in the moment." },
@@ -209,6 +210,7 @@ export const siteCopy = {
     story: {
       eyebrow: "Our story",
       title: "From Yacht Gatherings to impact.",
+      imageAlt: "YAGA participant handling a rope on board, wearing the association's shirt",
       first: "Asociația YAGA grew out of the Yacht Gatherings community, which has organised flotillas and sailing trips since 2019. Year after year we saw how one week at sea changes people.",
       second: "We decided that effect should reach the people who need it most. That is how the association began: sailing as a path to connection, discovery and giving back.",
       quote: "We do not offer an escape. We create turning points.",

@@ -11,8 +11,8 @@ export function WhySailing() {
   return (
     <section className="section-wrap why-section" aria-labelledby="why-title">
       <div className="why-photo">
-        <Image src="/images/yaga-why-sailing.jpg" alt={copy.why.imageAlt} fill sizes="(max-width: 760px) 100vw, 45vw" className="object-cover" />
-        <span className="image-caption">LIFE HARBOUR · {language === "ro" ? "ROMÂNIA" : "ROMANIA"}</span>
+        <Image src="/images/yaga-equal-at-sea.webp" alt={copy.why.imageAlt} fill sizes="(max-width: 760px) 100vw, 45vw" className="object-cover why-sailing-image" />
+        <span className="image-caption">{language === "ro" ? "FLOTILA YAGA · PE MARE" : "YAGA FLOTILLA · AT SEA"} · © RAZVAN FOTOGRAV</span>
       </div>
       <div className="why-copy">
         <p className="eyebrow yellow-text">{copy.why.eyebrow}</p>
