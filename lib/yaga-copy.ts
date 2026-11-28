@@ -96,6 +96,8 @@ export const siteCopy = {
       items: [
         { name: "ISSA", role: "International Sailing Schools Association" },
         { name: "YAGA Sailing School", role: "Centru de pregătire ISSA" },
+        { name: "AXA Edu", role: "Partener educațional" },
+        { name: "Nautic Line", role: "Partener" },
         { name: "North Sailing", role: "Partener de navigație, Grecia" },
         { name: "World Wide Tours Ltd", role: "Agenție de charter" },
         { name: "theyaga.com", role: "Platforma YAGA" },
@@ -230,6 +232,8 @@ export const siteCopy = {
       items: [
         { name: "ISSA", role: "International Sailing Schools Association" },
         { name: "YAGA Sailing School", role: "ISSA training centre" },
+        { name: "AXA Edu", role: "Education partner" },
+        { name: "Nautic Line", role: "Partner" },
         { name: "North Sailing", role: "Sailing partner, Greece" },
         { name: "World Wide Tours Ltd", role: "Charter agency" },
         { name: "theyaga.com", role: "YAGA platform" },
