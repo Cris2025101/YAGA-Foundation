@@ -7,33 +7,34 @@ import "./globals.css"
 const inter = Inter({ subsets: ["latin", "latin-ext"], display: "swap" })
 
 export const metadata: Metadata = {
-  title: "Cursuri de navigație ISSA în România | Asociația YAGA",
+  title: "Asociația YAGA | Reprezentantul ISSA în România",
   description:
-    "Asociația YAGA reprezintă ISSA în România. Descoperă cursuri de navigație și yachting pentru toate nivelurile, cu practică la Limanu și în Grecia.",
+    "Asociația YAGA folosește navigația cu vele pentru educație, leadership și impact social. Suntem reprezentantul ISSA în România, cu programe în România și Grecia.",
   keywords: [
-    "cursuri de navigație România",
-    "cursuri skipper ISSA",
-    "școală de navigație România",
-    "curs sailing Limanu",
-    "curs skipper București",
-    "licență ISSA România",
-    "curs VHF SRC",
     "Asociația YAGA",
+    "ISSA România",
+    "International Sailing Schools Association România",
+    "Youth Leadership navigație",
+    "educație nautică România",
+    "programe sociale navigație",
+    "YAGA Sailing School",
+    "Life Harbour",
   ],
-  category: "education",
+  category: "non-profit organization",
   openGraph: {
-    title: "Cursuri de navigație ISSA în România | Asociația YAGA",
+    title: "Asociația YAGA | Reprezentantul ISSA în România",
     description:
-      "Învață să navighezi cu cursuri ISSA pentru fiecare nivel. Practică la Limanu și în Grecia, alături de instructori certificați.",
+      "Navigația ca școală de viață: programe de leadership, educație nautică și impact social pentru tineri, profesori și echipe.",
     locale: "ro_RO",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Cursuri de navigație ISSA în România | Asociația YAGA",
+    title: "Asociația YAGA | Reprezentantul ISSA în România",
     description:
-      "Cursuri de yachting și navigație cu certificare ISSA. Practică la Limanu și în Grecia.",
+      "Folosim navigația cu vele pentru educație, leadership și impact social în România.",
   },
+
   icons: {
     icon: [
       { url: "/icon-light-32x32.png", media: "(prefers-color-scheme: light)" },
