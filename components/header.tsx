@@ -1,99 +1,65 @@
 "use client"
 
 import { useState } from "react"
+import Image from "next/image"
 import Link from "next/link"
-import { Button } from "@/components/ui/button"
-import { Menu, X } from "lucide-react"
-
-const navigation = [
-  { name: "About Us", href: "#about" },
-  { name: "Our Story", href: "#story" },
-  { name: "Programs", href: "#programs" },
-  { name: "Impact", href: "#impact" },
-  { name: "Partners", href: "#partners" },
-  { name: "Contact", href: "#contact" },
-]
+import { ArrowUpRight, Menu, X } from "lucide-react"
+import { useLanguage } from "@/components/language-provider"
+import { siteCopy } from "@/lib/yaga-copy"
 
 export function Header() {
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+  const [menuOpen, setMenuOpen] = useState(false)
+  const { language, setLanguage } = useLanguage()
+  const copy = siteCopy[language]
+  const links = [
+    { label: copy.nav.about, href: "#despre" },
+    { label: copy.nav.issa, href: "#issa" },
+    { label: copy.nav.programs, href: "#programe" },
+    { label: copy.nav.faq, href: "#faq" },
+    { label: copy.nav.contact, href: "#contact" },
+  ]
+
+  const closeMenu = () => setMenuOpen(false)
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-md border-b border-border">
-      <nav className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4 lg:px-8">
-        <div className="flex lg:flex-1">
-          <Link href="/" className="-m-1.5 p-1.5">
-            <span className="font-serif text-xl font-bold text-foreground">YAGA Foundation</span>
-          </Link>
+    <header className="site-header">
+      <nav aria-label={language === "ro" ? "Navigare principală" : "Main navigation"} className="site-nav">
+        <Link href="#top" className="brand-lockup" aria-label={copy.brand.home} onClick={closeMenu}>
+          <Image src="/images/yaga-new-logo.png" alt="YAGA" width={92} height={38} priority />
+          <span>{copy.brand.descriptor}</span>
+        </Link>
+
+        <div className="desktop-nav">
+          {links.map((link) => <Link key={link.href} href={link.href}>{link.label}</Link>)}
         </div>
-        <div className="flex lg:hidden">
-          <button
-            type="button"
-            className="-m-2.5 inline-flex items-center justify-center rounded-md p-2.5 text-foreground"
-            onClick={() => setMobileMenuOpen(true)}
-          >
-            <span className="sr-only">Open main menu</span>
-            <Menu className="h-6 w-6" aria-hidden="true" />
-          </button>
+
+        <div className="nav-actions">
+          <div className="language-switch" role="group" aria-label={language === "ro" ? "Selectează limba" : "Choose language"}>
+            <button type="button" onClick={() => setLanguage("ro")} aria-pressed={language === "ro"}>RO</button>
+            <button type="button" onClick={() => setLanguage("en")} aria-pressed={language === "en"}>EN</button>
+          </div>
+          <Link className="button button-yellow nav-cta" href="#implica-te">{copy.nav.cta}</Link>
         </div>
-        <div className="hidden lg:flex lg:gap-x-8">
-          {navigation.map((item) => (
-            <Link
-              key={item.name}
-              href={item.href}
-              className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
-            >
-              {item.name}
-            </Link>
-          ))}
-        </div>
-        <div className="hidden lg:flex lg:flex-1 lg:justify-end">
-          <Button asChild>
-            <Link href="#contact">Get Involved</Link>
-          </Button>
-        </div>
+
+        <button
+          type="button"
+          className="mobile-menu-toggle"
+          aria-expanded={menuOpen}
+          aria-controls="mobile-navigation"
+          aria-label={menuOpen ? (language === "ro" ? "Închide meniul" : "Close menu") : (language === "ro" ? "Deschide meniul" : "Open menu")}
+          onClick={() => setMenuOpen((open) => !open)}
+        >
+          {menuOpen ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
+        </button>
       </nav>
 
-      {/* Mobile menu */}
-      {mobileMenuOpen && (
-        <div className="lg:hidden fixed inset-0 z-50">
-          <div className="fixed inset-0 bg-foreground/20 backdrop-blur-sm" onClick={() => setMobileMenuOpen(false)} />
-          <div className="fixed inset-y-0 right-0 z-50 w-full overflow-y-auto bg-background px-6 py-6 sm:max-w-sm sm:ring-1 sm:ring-border">
-            <div className="flex items-center justify-between">
-              <Link href="/" className="-m-1.5 p-1.5">
-                <span className="font-serif text-xl font-bold text-foreground">YAGA Foundation</span>
-              </Link>
-              <button
-                type="button"
-                className="-m-2.5 rounded-md p-2.5 text-foreground"
-                onClick={() => setMobileMenuOpen(false)}
-              >
-                <span className="sr-only">Close menu</span>
-                <X className="h-6 w-6" aria-hidden="true" />
-              </button>
-            </div>
-            <div className="mt-6 flow-root">
-              <div className="-my-6 divide-y divide-border">
-                <div className="space-y-2 py-6">
-                  {navigation.map((item) => (
-                    <Link
-                      key={item.name}
-                      href={item.href}
-                      className="-mx-3 block rounded-lg px-3 py-2 text-base font-medium text-foreground hover:bg-muted"
-                      onClick={() => setMobileMenuOpen(false)}
-                    >
-                      {item.name}
-                    </Link>
-                  ))}
-                </div>
-                <div className="py-6">
-                  <Button asChild className="w-full">
-                    <Link href="#contact" onClick={() => setMobileMenuOpen(false)}>
-                      Get Involved
-                    </Link>
-                  </Button>
-                </div>
-              </div>
-            </div>
+      {menuOpen && (
+        <div id="mobile-navigation" className="mobile-nav-panel">
+          {links.map((link) => <Link key={link.href} href={link.href} onClick={closeMenu}>{link.label}</Link>)}
+          <Link className="button button-yellow" href="#implica-te" onClick={closeMenu}>{copy.nav.cta}<ArrowUpRight aria-hidden="true" /></Link>
+          <div className="language-switch mobile-language-switch" role="group" aria-label={language === "ro" ? "Selectează limba" : "Choose language"}>
+            <button type="button" onClick={() => setLanguage("ro")} aria-pressed={language === "ro"}>RO</button>
+            <button type="button" onClick={() => setLanguage("en")} aria-pressed={language === "en"}>EN</button>
           </div>
         </div>
       )}

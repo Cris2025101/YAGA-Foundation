@@ -1,64 +1,45 @@
+"use client"
+
 import Image from "next/image"
 import Link from "next/link"
-import { Button } from "@/components/ui/button"
-import { ArrowRight, Play } from "lucide-react"
+import { ArrowDown, ArrowRight } from "lucide-react"
+import { useLanguage } from "@/components/language-provider"
+import { siteCopy } from "@/lib/yaga-copy"
 
 export function Hero() {
+  const { language } = useLanguage()
+  const copy = siteCopy[language]
+
   return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
-      {/* Background Image */}
-      <div className="absolute inset-0 z-0">
-        <Image
-          src="/images/hero-sailing.jpg"
-          alt="Sailing yacht in Mediterranean waters"
-          fill
-          className="object-cover"
-          priority
-        />
-        <div className="absolute inset-0 bg-gradient-to-b from-foreground/60 via-foreground/40 to-foreground/70" />
-      </div>
-
-      {/* Content */}
-      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 py-24 sm:py-32 text-center lg:px-8">
-        <div className="mx-auto max-w-3xl">
-          <p className="text-xs sm:text-sm font-medium uppercase tracking-widest text-primary-foreground/80 mb-3 sm:mb-4">
-            Sailing • Education • Leadership • Social Impact
-          </p>
-          <h1 className="font-serif text-3xl font-bold tracking-tight text-primary-foreground sm:text-5xl lg:text-7xl text-balance">
-            Transforming Lives Through the Power of the Sea
-          </h1>
-          <p className="mt-4 sm:mt-6 text-base sm:text-lg leading-7 sm:leading-8 text-primary-foreground/90 max-w-2xl mx-auto text-pretty px-2">
-            YAGA Foundation delivers transformative educational experiences through sailing, 
-            developing leaders and building resilience for young people and adults from vulnerable communities.
-          </p>
-          <div className="mt-8 sm:mt-10 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 px-4 sm:px-0">
-            <Button size="lg" asChild className="w-full sm:w-auto bg-primary-foreground text-foreground hover:bg-primary-foreground/90">
-              <Link href="#programs">
-                Discover Our Programs
-                <ArrowRight className="ml-2 h-4 w-4" />
-              </Link>
-            </Button>
-            <Button
-              size="lg"
-              variant="outline"
-              asChild
-              className="w-full sm:w-auto border-primary-foreground/30 text-primary-foreground hover:bg-primary-foreground/10 bg-transparent"
-            >
-              <Link href="#story">
-                <Play className="mr-2 h-4 w-4" />
-                Our Story
-              </Link>
-            </Button>
+    <section id="top" className="hero-section" aria-labelledby="hero-title">
+      <div className="hero-frame">
+        <div className="hero-copy">
+          <p className="eyebrow hero-eyebrow"><span className="status-dot" />{copy.hero.badge}</p>
+          <h1 id="hero-title">{copy.hero.titleFirst}<br /><span>{copy.hero.titleSecond}</span></h1>
+          <p className="hero-intro">{copy.hero.intro}</p>
+          <div className="hero-buttons">
+            <Link className="button button-yellow" href="#programe">{copy.hero.programsCta}<ArrowRight aria-hidden="true" /></Link>
+            <Link className="button button-outline" href="#implica-te">{copy.hero.involveCta}</Link>
           </div>
         </div>
 
-        {/* Scroll indicator - hidden on small mobile */}
-        <div className="absolute bottom-4 sm:bottom-8 left-1/2 -translate-x-1/2 animate-bounce hidden sm:block">
-          <div className="w-6 h-10 rounded-full border-2 border-primary-foreground/50 flex items-start justify-center p-2">
-            <div className="w-1 h-2 bg-primary-foreground/50 rounded-full" />
+        <figure className="hero-visual">
+          <div className="hero-image-wrap">
+            <Image src="/images/yaga-new-hero.jpg" alt={copy.hero.imageAlt} fill priority sizes="(max-width: 760px) 100vw, 42vw" className="object-cover" />
           </div>
-        </div>
+          <figcaption><span className="eyebrow">{copy.hero.imageCaption}</span><span className="hero-location">LIFE HARBOUR · {copy.hero.location.split("·").at(-1)?.trim()}</span></figcaption>
+        </figure>
       </div>
+
+      <div className="hero-stats" aria-label={language === "ro" ? "Date despre Asociația YAGA" : "About Asociația YAGA"}>
+        {copy.hero.stats.map((stat) => (
+          <div className="hero-stat" key={stat.value}>
+            <strong>{stat.value}</strong>
+            <span>{stat.label}</span>
+          </div>
+        ))}
+      </div>
+      <a className="scroll-cue" href="#despre"><ArrowDown aria-hidden="true" /><span>{language === "ro" ? "Explorează" : "Explore"}</span></a>
     </section>
   )
 }
