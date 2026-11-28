@@ -17,7 +17,7 @@ const organizationSchema = {
   name: "Asociația YAGA",
   description:
     "Asociația YAGA este o organizație non-profit care folosește navigația cu vele pentru educație, leadership și impact social și reprezintă ISSA în România.",
-  url: "https://foundation.theyaga.com",
+  url: "https://www.theyaga.com/asociatiayaga",
   taxID: "54523300",
   areaServed: { "@type": "Country", name: "România" },
   address: {

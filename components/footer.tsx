@@ -16,7 +16,7 @@ export function Footer() {
       <footer className="site-footer">
         <div className="footer-main section-wrap">
           <div className="footer-brand">
-            <Link href="#top" className="footer-logo"><Image src="/images/yaga-new-logo.png" alt="YAGA" width={110} height={52} /><span>{copy.brand.descriptor}</span></Link>
+            <Link href="#top" className="footer-logo"><Image src="/asociatiayaga/images/yaga-new-logo.png" alt="YAGA" width={110} height={52} /><span>{copy.brand.descriptor}</span></Link>
             <p className="footer-motto">{copy.footer.motto}</p>
             <p>{copy.footer.rep}</p>
           </div>

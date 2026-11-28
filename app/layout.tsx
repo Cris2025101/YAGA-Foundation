@@ -7,8 +7,8 @@ import "./globals.css"
 const inter = Inter({ subsets: ["latin", "latin-ext"], display: "swap" })
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://foundation.theyaga.com"),
-  alternates: { canonical: "/" },
+  metadataBase: new URL("https://www.theyaga.com"),
+  alternates: { canonical: "https://www.theyaga.com/asociatiayaga" },
   title: "Asociația YAGA | Reprezentantul ISSA în România",
   description:
     "Asociația YAGA folosește navigația cu vele pentru educație, leadership și impact social. Suntem reprezentantul ISSA în România, cu programe în România și Grecia.",
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
       "Navigația ca școală de viață: programe de leadership, educație nautică și impact social pentru tineri, profesori și echipe.",
     locale: "ro_RO",
     type: "website",
-    url: "https://foundation.theyaga.com",
+    url: "https://www.theyaga.com/asociatiayaga",
   },
   twitter: {
     card: "summary_large_image",
@@ -40,11 +40,11 @@ export const metadata: Metadata = {
 
   icons: {
     icon: [
-      { url: "/icon-light-32x32.png", media: "(prefers-color-scheme: light)" },
-      { url: "/icon-dark-32x32.png", media: "(prefers-color-scheme: dark)" },
-      { url: "/icon.svg", type: "image/svg+xml" },
+      { url: "/asociatiayaga/icon-light-32x32.png", media: "(prefers-color-scheme: light)" },
+      { url: "/asociatiayaga/icon-dark-32x32.png", media: "(prefers-color-scheme: dark)" },
+      { url: "/asociatiayaga/icon.svg", type: "image/svg+xml" },
     ],
-    apple: "/apple-icon.png",
+    apple: "/asociatiayaga/apple-icon.png",
   },
 }
 

@@ -31,7 +31,7 @@ export function Founder() {
 
   return (
     <section className="section-wrap founder-section" aria-labelledby="founder-title">
-      <div className="founder-photo"><Image src="/images/yaga-founder.png" alt={copy.founder.imageAlt} width={560} height={640} sizes="(max-width: 760px) 90vw, 35vw" /></div>
+      <div className="founder-photo"><Image src="/asociatiayaga/images/yaga-founder.png" alt={copy.founder.imageAlt} width={560} height={640} sizes="(max-width: 760px) 90vw, 35vw" /></div>
       <div className="founder-copy">
         <p className="eyebrow yellow-text">{copy.founder.eyebrow}</p>
         <h2 id="founder-title" className="section-title">{copy.founder.name}</h2>
