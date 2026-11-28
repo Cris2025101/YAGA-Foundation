@@ -1,7 +1,7 @@
 "use client"
 
 import { useState, type FormEvent } from "react"
-import { ArrowRight, Mail, MapPin, Phone } from "lucide-react"
+import { ArrowRight, FileText, Mail, MapPin, Phone } from "lucide-react"
 import { useLanguage } from "@/components/language-provider"
 import { siteCopy } from "@/lib/yaga-copy"
 
@@ -51,6 +51,7 @@ export function Contact() {
               <a href="mailto:ong@theyaga.com"><Mail aria-hidden="true" />ong@theyaga.com</a>
               <a href="tel:+40722725222"><Phone aria-hidden="true" />+40 722 725 222</a>
               <p><MapPin aria-hidden="true" />{copy.contact.registeredAddress}</p>
+              <p><FileText aria-hidden="true" />{copy.contact.taxId}</p>
               <p><MapPin aria-hidden="true" />{copy.contact.location}</p>
             </div>
           </div>
