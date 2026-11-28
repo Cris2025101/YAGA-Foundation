@@ -7,6 +7,8 @@ import "./globals.css"
 const inter = Inter({ subsets: ["latin", "latin-ext"], display: "swap" })
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://foundation.theyaga.com"),
+  alternates: { canonical: "/" },
   title: "Asociația YAGA | Reprezentantul ISSA în România",
   description:
     "Asociația YAGA folosește navigația cu vele pentru educație, leadership și impact social. Suntem reprezentantul ISSA în România, cu programe în România și Grecia.",
@@ -27,6 +29,7 @@ export const metadata: Metadata = {
       "Navigația ca școală de viață: programe de leadership, educație nautică și impact social pentru tineri, profesori și echipe.",
     locale: "ro_RO",
     type: "website",
+    url: "https://foundation.theyaga.com",
   },
   twitter: {
     card: "summary_large_image",

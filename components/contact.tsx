@@ -50,6 +50,7 @@ export function Contact() {
             <div className="contact-details">
               <a href="mailto:ong@theyaga.com"><Mail aria-hidden="true" />ong@theyaga.com</a>
               <a href="tel:+40722725222"><Phone aria-hidden="true" />+40 722 725 222</a>
+              <p><MapPin aria-hidden="true" />{copy.contact.registeredAddress}</p>
               <p><MapPin aria-hidden="true" />{copy.contact.location}</p>
             </div>
           </div>
